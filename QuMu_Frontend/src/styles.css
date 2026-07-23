@@ -1,0 +1,95 @@
+/* Global Styles & Variables */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    /* Light Mode (Default) */
+    --bg-primary: #f5f7fa;
+    --bg-secondary: #e8f5e9;
+    --bg-gradient: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-bg-hover: rgba(255, 255, 255, 0.9);
+    --glass-bg-card: rgba(255, 255, 255, 0.7);
+    --glass-bg-sidebar: rgba(255, 255, 255, 0.8);
+
+    --text-primary: #1a1f2e;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+
+    --accent-primary: #10b981;
+    /* Emerald 500 */
+    --accent-secondary: #059669;
+    /* Emerald 600 */
+    --accent-tertiary: #34d399;
+    /* Emerald 400 */
+    --accent-gradient: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+
+    --border-glass: rgba(16, 185, 129, 0.4);
+    --border-glass-light: rgba(16, 185, 129, 0.25);
+
+    --shadow-glass: rgba(6, 95, 70, 0.15);
+    --shadow-glass-strong: rgba(6, 95, 70, 0.25);
+
+    --card-shadow: 0 8px 32px rgba(6, 95, 70, 0.15);
+    --card-shadow-hover: 0 12px 48px rgba(6, 95, 70, 0.2);
+
+    --toggle-bg: rgba(255, 255, 255, 0.7);
+    --toggle-border: rgba(16, 185, 129, 0.3);
+}
+
+[data-theme='dark'] {
+    /* Dark Mode */
+    --bg-primary: #020617;
+    /* Slate 950 - Deeper black/blue */
+    --bg-secondary: #0f172a;
+    /* Slate 900 */
+    --bg-gradient: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+
+    --glass-bg: rgba(2, 6, 23, 0.7);
+    --glass-bg-hover: rgba(15, 23, 42, 0.8);
+    --glass-bg-card: rgba(2, 6, 23, 0.6);
+    --glass-bg-sidebar: rgba(2, 6, 23, 0.85);
+
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --accent-primary: #34d399;
+    /* Emerald 400 for Dark Mode */
+    --accent-secondary: #10b981;
+    /* Emerald 500 */
+    --accent-tertiary: #6ee7b7;
+    /* Emerald 300 */
+    --accent-gradient: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+
+    --border-glass: rgba(16, 185, 129, 0.3);
+    --border-glass-light: rgba(16, 185, 129, 0.15);
+
+    --shadow-glass: rgba(0, 0, 0, 0.3);
+    --shadow-glass-strong: rgba(0, 0, 0, 0.5);
+
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 12px 48px rgba(0, 0, 0, 0.5);
+
+    --toggle-bg: rgba(15, 23, 42, 0.6);
+    --toggle-border: rgba(16, 185, 129, 0.3);
+}
+
+html {
+    background: var(--bg-primary);
+    /* Base color to prevent white flashes */
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.01em;
+    background-attachment: fixed;
+    /* Ensures gradient doesn't scroll up */
+}

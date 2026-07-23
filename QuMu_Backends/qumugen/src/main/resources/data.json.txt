@@ -1,0 +1,50 @@
+{
+	"operators" : [
+		{
+			"family" : "Initialization errors",
+			"operators" : [ "ChangeInitialValue", "FirstGateDuplication" ]
+		},
+		{
+			"family" : "Swap Gates",
+			"containerClass" : "SwapGates",
+			"operators" : [ "H_X", "H_Y", "H_Z", "X_H", "X_Y", "X_Z", "Y_X", "Y_H", "Y_Z", "Z_H", "Z_X", "Z_Y" ]
+		},
+		{
+			"family" : "Control Gates",
+			"operators" : [ "ControlGateRemoval", "SwapControlAndControlledQubits" ]
+		},
+		{
+			"family" : "Other operators",
+			"operators" : [ "FurtherGateDuplication", "NonControlGateRemoval" ]
+		},
+		{
+			"family" : "Position errors",
+			"operators" : [ "MoveGateDownAdj", "MoveGateDownAll","MoveGateUpAdj", "MoveGateUpAll","ChangeControlledQubitDown", "ChangeControlledQubitUp","ChangeControlQubitDown", "ChangeControlQubitUp" ]
+		}
+	],
+	"gates" : [
+		[ "H", "H", "circuit.h(#QUBIT#)", "HGate()" ],
+
+		[ "X", "X", "circuit.x(#QUBIT#)", "XGate()" ],
+		[ "X^½", "X^½", "circuit.sx(#QUBIT#)", "SXGate()" ],
+		[ "X^-½", "X^-½", "circuit.sxdg(#QUBIT#)", "SXdgGate()" ],
+		[ "X^¼", "X^¼", "circuit.append(XGate().power(1/4), [#QUBIT#])", "XGate().power(1/4)" ],
+		[ "X^-¼", "X^-¼", "circuit.append(XGate().power(-1/4), [#QUBIT#])", "XGate().power(-1/4)" ],
+
+		[ "Y", "Y", "circuit.y(#QUBIT#)", "YGate()" ],
+		[ "Y^½", "Y^½", "circuit.append(YGate().power(1/2), [#QUBIT#])", "YGate().power(1/2)" ],
+		[ "Y^-½", "Y^-½", "circuit.append(YGate().power(-1/2), [#QUBIT#])", "YGate().power(-1/2)" ],
+		[ "Y^¼", "Y^¼", "circuit.append(YGate().power(1/4), [#QUBIT#])", "YGate().power(1/4)" ],
+		[ "Y^-¼", "Y^-¼", "circuit.append(YGate().power(-1/4), [#QUBIT#])", "YGate().power(-1/4)" ],
+
+		[ "Z", "Z", "circuit.z(#QUBIT#)", "ZGate()" ],
+		[ "Z^½", "Z^½", "circuit.s(#QUBIT#)", "SGate()" ],
+		[ "Z^-½", "Z^-½", "circuit.sdg(#QUBIT#)", "SdgGate()" ],
+		[ "Z^¼", "Z^¼", "circuit.t(#QUBIT#)", "TGate()" ],
+		[ "Z^-¼", "Z^-¼", "circuit.tdg(#QUBIT#)", "TdgGate()" ],
+
+		[ "•", "•" ],
+		[ 1, 1 ],
+		[ 0, 0 ]
+	]
+}

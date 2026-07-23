@@ -1,0 +1,108 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<div class="sidebar" [class.open]="menuAbierto">
+  <!-- Unified Header -->
+  <div class="sidebar-header">
+    <h3 *ngIf="menuAbierto">Circuits</h3>
+
+    <div class="header-actions">
+      <ng-container *ngIf="menuAbierto">
+        <button class="new-btn" (click)="createNewCircuit()" [disabled]="isCreatingProject"
+          [class.creating]="isCreatingProject" aria-label="Create new quantum circuit project">
+          <i class="fas" [ngClass]="isCreatingProject ? 'fa-spinner fa-spin' : 'fa-plus'"></i>
+        </button>
+        <app-theme-toggle></app-theme-toggle>
+      </ng-container>
+
+      <button class="toggle-btn" (click)="toggleMenu()" aria-label="Toggle menu">
+        <i class="fas" [ngClass]="menuAbierto ? 'fa-times' : 'fa-bars'"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading indicator -->
+  <div *ngIf="loading" class="loading-container">
+    <i class="fas fa-spinner fa-spin"></i>
+    <span *ngIf="menuAbierto">Loading circuits...</span>
+  </div>
+
+  <!-- Circuits tree structure -->
+  <div *ngIf="!loading" class="tree-container">
+
+    <ul class="tree-list">
+      <li *ngFor="let circuit of circuits" class="tree-item circuit-item">
+        <!-- QProgram node -->
+        <div class="tree-node" (click)="toggleCircuit(circuit.name)" [class.selected]="isCircuitSelected(circuit)">
+          <i class="fas fa-chevron-right expand-icon" [class.expanded]="isCircuitExpanded(circuit.name)"></i>
+          <i class="fas fa-microchip circuit-icon"></i>
+          <span *ngIf="menuAbierto" class="node-label" (click)="selectCircuit(circuit); $event.stopPropagation()">
+            {{ circuit.name }}
+          </span>
+          <span *ngIf="!menuAbierto" class="tooltip">{{ circuit.id }}</span>
+        </div>
+
+        <!-- MutantCycles level -->
+        <ul *ngIf="isCircuitExpanded(circuit.name)" class="tree-sublist">
+          <li *ngFor="let project of circuit.mutantCycles" class="tree-item project-item">
+            <!-- Project node -->
+            <div class="tree-node" (click)="toggleProject(getProjectKey(circuit.name, project.id))"
+              [class.selected]="isMutantCycleSelected(project, circuit)">
+              <i class="fas fa-chevron-right expand-icon"
+                [class.expanded]="isProjectExpanded(getProjectKey(circuit.name, project.id))"></i>
+              <i class="fas fa-folder project-icon"></i>
+              <span *ngIf="menuAbierto && editingCycleId !== project.id" class="node-label"
+                (click)="selectMutantCycle(project, circuit); $event.stopPropagation()">
+                {{ project.name || 'Mutant Cycle ' + project.id }} ({{ project.mutants.length }} mutants)
+              </span>
+
+              <!-- Inline Edit Input -->
+              <input *ngIf="menuAbierto && editingCycleId === project.id" type="text" class="edit-cycle-name-input"
+                [(ngModel)]="editCycleNameCache" (keyup.enter)="saveMutantCycleName(project, circuit)"
+                (keyup.escape)="cancelRename()" (blur)="saveMutantCycleName(project, circuit)"
+                (click)="$event.stopPropagation()" autofocus>
+              <div *ngIf="menuAbierto" class="node-actions">
+                <button class="rename-cycle-btn" (click)="renameMutantCycle(project, circuit); $event.stopPropagation()"
+                  title="Rename Mutant Cycle" aria-label="Rename Mutant Cycle">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="duplicate-cycle-btn"
+                  (click)="duplicateMutantCycle(project, circuit); $event.stopPropagation()"
+                  title="Duplicate Mutant Cycle" aria-label="Duplicate Mutant Cycle">
+                  <i class="fas fa-copy"></i>
+                </button>
+                <button class="delete-cycle-btn" (click)="deleteMutantCycle(project, circuit); $event.stopPropagation()"
+                  title="Delete Mutant Cycle" aria-label="Delete Mutant Cycle">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+              <span *ngIf="!menuAbierto" class="tooltip">{{ project.name || 'Project ' + project.id }}</span>
+            </div>
+
+            <!-- Mutants level -->
+            <ul *ngIf="isProjectExpanded(getProjectKey(circuit.name, project.id))" class="tree-sublist">
+              <li *ngFor="let mutant of project.mutants" class="tree-item mutant-item">
+                <div class="tree-node" (click)="selectMutant(mutant, project, circuit)"
+                  [class.selected]="isMutantSelected(mutant, project, circuit)">
+                  <i class="fas fa-bug mutant-icon"></i>
+                  <span *ngIf="menuAbierto" class="node-label">
+                    Mutant {{ mutant.mutantIndex }}
+                    <small>({{ mutant.mutationOperator }})</small>
+                  </span>
+                  <span *ngIf="!menuAbierto" class="tooltip">
+                    Mutant {{ mutant.mutantIndex }}
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- Empty state -->
+    <div *ngIf="circuits.length === 0" class="empty-state">
+      <i class="fas fa-exclamation-circle"></i>
+      <span *ngIf="menuAbierto">No circuits available</span>
+    </div>
+  </div>
+</div>

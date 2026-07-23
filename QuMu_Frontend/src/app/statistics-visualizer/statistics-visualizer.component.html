@@ -1,0 +1,336 @@
+<div class="stats-page-container">
+    <div class="header" *ngIf="!isEmbedded">
+        <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            Execution Statistics
+        </h2>
+    </div>
+
+    <div class="stats-body-wrapper" *ngIf="statistics; else noData">
+        <div class="content">
+
+            <!-- Header Actions (Analyze) -->
+            <div class="actions-bar">
+                <button class="ai-analyze-btn" (click)="toggleSidebar()"
+                    [disabled]="isAnalyzing || (hasAnalyzed && isSidebarOpen)">
+                    <!-- Loading State -->
+                    <ng-container *ngIf="isAnalyzing">
+                        <div class="spinner-sm"></div>
+                        <span>Analyzing...</span>
+                    </ng-container>
+
+                    <!-- Normal State -->
+                    <ng-container *ngIf="!isAnalyzing">
+                        <!-- Case 1: Initial State -->
+                        <ng-container *ngIf="!hasAnalyzed">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+                                <path d="M12 2a10 10 0 0 1 10 10"></path>
+                                <path d="M12 12 2.1 11.9"></path>
+                            </svg>
+                            <span>Analyze with AI</span>
+                        </ng-container>
+
+                        <!-- Case 3: Sidebar Closed/Open (Show Chat) - No X logic -->
+                        <ng-container *ngIf="hasAnalyzed">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                </path>
+                            </svg>
+                            <span>Chat with AI</span>
+                        </ng-container>
+                    </ng-container>
+                </button>
+            </div>
+
+            <!-- Mutation Score Card -->
+            <div class="score-card">
+                <div class="score-header">
+                    <div class="score-label">Mutation Score</div>
+                    <div class="info-icon"
+                        data-tooltip="The percentage of mutants killed (detected) by the test suite. Higher is better.">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Updated: Access .percentage and show Killed/Total -->
+                <div class="score-value">{{ statistics.mutation_score.percentage | percent:'1.2-2' }}</div>
+                <div class="score-details">
+                    ({{ statistics.mutation_score.killed }} killed / {{ statistics.mutation_score.total }} total)
+                </div>
+            </div>
+
+            <!-- Dashboard Grid (12 Columns) -->
+            <div class="dashboard-grid">
+                <!-- 1. Kill Rate per Test -->
+                <div class="chart-card col-6">
+                    <h3>
+                        Kill Rate per Test
+                        <div class="info-icon"
+                            data-tooltip="Percentage of mutants killed by each individual test case. Helps identify powerful tests.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="custom-chart-container">
+                        <div class="chart-bar-row" *ngFor="let item of testRates" [attr.title]="item.tooltip">
+                            <div class="bar-label" [title]="item.label">{{ item.label }}</div>
+                            <div class="bar-track">
+                                <div class="bar-fill test-fill" [style.width.%]="item.value * 100">
+                                </div>
+                            </div>
+                            <div class="bar-value-group">
+                                <div class="bar-value-text">{{ item.displayValue }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Kill Rate per Mutant -->
+                <div class="chart-card col-6">
+                    <h3>
+                        Kill Rate per Mutant
+                        <div class="info-icon"
+                            data-tooltip="Percentage of test cases that killed each specific mutant. Low values indicate hard-to-kill mutants.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="custom-chart-container">
+                        <div class="chart-bar-row" *ngFor="let item of mutantRates" [attr.title]="item.tooltip">
+                            <div class="bar-label" [title]="item.label">{{ item.label }}</div>
+                            <div class="bar-track">
+                                <div class="bar-fill mutant-fill" [style.width.%]="item.value * 100">
+                                </div>
+                            </div>
+                            <div class="bar-value-text">{{ item.displayValue }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2b. Most Lethal Operators -->
+                <div class="chart-card col-6">
+                    <h3>
+                        Most Lethal Operators
+                        <div class="info-icon"
+                            data-tooltip="Mutation operators whose mutants are killed most often (highest kill rate). A very high rate can mean the operator produces 'easy', low-value mutations.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="custom-chart-container">
+                        <div *ngIf="mostLethalOperators.length === 0" class="empty-text">No operator data available.</div>
+                        <div class="chart-bar-row" *ngFor="let item of mostLethalOperators" [attr.title]="item.tooltip">
+                            <div class="bar-label" [title]="item.operator">{{ item.operator }}</div>
+                            <div class="bar-track">
+                                <div class="bar-fill lethal-fill" [style.width.%]="item.killRate * 100"></div>
+                            </div>
+                            <div class="bar-value-text">{{ item.displayValue }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2c. Innocuous Operators -->
+                <div class="chart-card col-6">
+                    <h3>
+                        Innocuous Operators
+                        <div class="info-icon"
+                            data-tooltip="Mutation operators whose mutants are killed the least (lowest kill rate). They often signal equivalent/trivial mutations or real coverage gaps to address.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="custom-chart-container">
+                        <div *ngIf="innocuousOperators.length === 0" class="empty-text">No operator data available.</div>
+                        <div class="chart-bar-row" *ngFor="let item of innocuousOperators" [attr.title]="item.tooltip">
+                            <div class="bar-label" [title]="item.operator">{{ item.operator }}</div>
+                            <div class="innocuous-badge">Kill rate 0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Rarely Killed Mutants -->
+                <div class="list-card col-6">
+                    <h3>
+                        Rarely Killed Mutants
+                        <div class="info-icon"
+                            data-tooltip="Mutants killed by very few tests (below threshold). These are often 'stubborn' mutants requiring specific tests.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="list-container">
+                        <div *ngIf="statistics.rarely_killed_mutants.length === 0" class="empty-text">None</div>
+                        <div *ngFor="let item of statistics.rarely_killed_mutants" class="list-item">
+                            Mutant {{ item }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Tests with Unique Kills -->
+                <div class="list-card col-6">
+                    <h3>
+                        Tests with Unique Kills
+                        <div class="info-icon"
+                            data-tooltip="Tests that kill at least one mutant that no other test kills. These are critical tests.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="list-container">
+                        <div *ngIf="testsWithUniqueKills.length === 0" class="empty-text">None</div>
+                        <div *ngFor="let item of testsWithUniqueKills" class="list-item">
+                            <div class="unique-kill-header">Test {{ item.test }}</div>
+                            <div class="unique-kill-sub">Unique kills: {{ item.count }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Subsumed Mutants -->
+                <div class="list-card col-12">
+                    <h3>
+                        Subsumed Mutants
+                        <div class="info-icon"
+                            data-tooltip="Mutants grouped by their non-redundant parent. Targeting the parent (representative) mutant guarantees that all child (redundant) mutants inside it are also killed.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+                    <div class="list-container detailed-list">
+                        <div *ngIf="subsumedGroups.length === 0" class="empty-text">No subsumed mutants detected in this execution.</div>
+                        <div class="subsumed-groups-grid" *ngIf="subsumedGroups.length > 0">
+                            <div class="representative-box" *ngFor="let group of subsumedGroups">
+                                <div class="representative-header" title="Target this representative mutant to cover all redundant mutants shown on the right">
+                                    <span class="rep-title">Mutant {{ group.representative }}</span>
+                                </div>
+                                <div class="redundants-container">
+                                    <div class="redundant-child-box" *ngFor="let child of group.redundants">
+                                        {{ child.mutant }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5b. Zombie / Unstable Operators -->
+                <div class="list-card col-12">
+                    <h3>
+                        Zombie Mutants &amp; Unstable Operators
+                        <div class="info-icon"
+                            data-tooltip="Zombies are probabilistic 'kills' (error inside the tolerated..tolerated+zombie band). They are counted as ALIVE in every kill metric; this panel isolates them because they reveal flaky tests or miscalibrated thresholds.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </h3>
+
+                    <div class="zombie-panel">
+                        <!-- Global zombie summary -->
+                        <div class="zombie-summary" *ngIf="zombieSummary">
+                            <div class="zombie-summary-value">{{ zombieSummary.percentage | percent:'1.1-1' }}</div>
+                            <div class="zombie-summary-detail">
+                                {{ zombieSummary.zombie }} zombie / {{ zombieSummary.total }} mutants
+                            </div>
+                            <div class="zombie-summary-note">Treated as alive in all kill metrics</div>
+                        </div>
+
+                        <!-- Unstable operators ranking -->
+                        <div class="zombie-operators">
+                            <div class="zombie-operators-title">Most Unstable Operators</div>
+                            <div class="custom-chart-container">
+                                <div *ngIf="unstableOperators.length === 0" class="empty-text">
+                                    No zombie mutants detected in this execution.
+                                </div>
+                                <div class="chart-bar-row" *ngFor="let item of unstableOperators" [attr.title]="item.tooltip">
+                                    <div class="bar-label" [title]="item.operator">{{ item.operator }}</div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill zombie-fill" [style.width.%]="item.zombieRate * 100"></div>
+                                    </div>
+                                    <div class="bar-value-text">{{ item.displayValue }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Surviving Mutants -->
+                <div class="score-card mini-score-card col-12">
+                    <div class="score-header">
+                        <div class="score-label">Surviving Mutants</div>
+                        <div class="info-icon"
+                            data-tooltip="Mutants that were NOT killed by any test case. These represent gaps in your test suite.">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="score-value" *ngIf="survivingMutants">
+                        {{ survivingMutants.count }}
+                    </div>
+                    <div class="score-details" *ngIf="survivingMutants">
+                        {{ survivingMutants.percentage | percent:'1.1-1' }} of total
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <app-chat-side-bar *ngIf="isSidebarOpen" [conversationId]="conversationId" [initialAnalysis]="analysisResult"
+            (close)="closeSidebar()">
+        </app-chat-side-bar>
+    </div>
+
+    <ng-template #noData>
+        <div class="no-data">
+            <p>No statistics data available. Please generate statistics from the Mutant Cycle page.</p>
+        </div>
+    </ng-template>
+</div>
