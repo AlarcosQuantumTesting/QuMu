@@ -1,0 +1,39 @@
+<svg width="700" height="180" viewBox="0 0 700 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Green Gradients matching Front styling -->
+    <linearGradient id="green-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- QuMu Icon from Front SVG (scaled 5.5x) -->
+  <g transform="translate(40, 24) scale(5.5)">
+    <!-- Central Qubit Circle -->
+    <circle cx="12" cy="12" r="3" stroke="url(#green-grad)" stroke-width="2" filter="url(#neon-glow)" />
+    <!-- Crosshairs Axis -->
+    <path d="M12 2v4M12 18v4M22 12h-4M6 12H2" stroke="url(#green-grad)" stroke-width="2" stroke-linecap="round" filter="url(#neon-glow)" />
+    <!-- Quantum Orbit Ring -->
+    <circle cx="12" cy="12" r="8" stroke="#34D399" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.6" />
+    <!-- 4 Corner Node Qubits -->
+    <circle cx="5" cy="5" r="1.5" fill="#34D399" />
+    <circle cx="19" cy="5" r="1.5" fill="#34D399" />
+    <circle cx="5" cy="19" r="1.5" fill="#34D399" />
+    <circle cx="19" cy="19" r="1.5" fill="#34D399" />
+  </g>
+
+  <!-- QuMu Title Text in Front Style -->
+  <g transform="translate(195, 115)">
+    <text x="0" y="0" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="90" font-weight="800" letter-spacing="-0.03em" fill="url(#green-grad)" filter="url(#neon-glow)">QuMu</text>
+    <text x="4" y="36" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="0.16em" fill="#10B981" opacity="0.9">QUANTUM MUTATION TESTING</text>
+  </g>
+</svg>
