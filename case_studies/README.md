@@ -17,9 +17,9 @@ The experiments involve three distinct quantum benchmark circuits synthesized us
 | **Output Qubits** | 6 ($q_0..q_5$) | 5 ($q_0..q_4$) | 5 ($q_4, q_5, q_6, q_7, q_8$) |
 | **Enabled Operators** | All Available | All Available | All Available |
 | **Generated Mutants** | 890 | 455 | 1,064 |
-| **Circuit Definition** | [Circuit_1.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_1.json) | [Circuit_2.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_2.json) | [Circuit_3.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_3.json) |
-| **Mutants Dataset** | [C1_mutants.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C1_mutants.json) | [C2_mutants.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C2_mutants.json) | [C3_mutants.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C3_mutants.json) |
-| **Killing Matrix CSV** | [C1_killing_matrix.csv](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C1_killing_matrix.csv) | [C2_killing_matrix.csv](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C2_killing_matrix.csv) | [C3_killing_matrix.csv](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C3_killing_matrix.csv) |
+| **Circuit Definition** | [Circuit_1.json](Circuit_1.json) | [Circuit_2.json](Circuit_2.json) | [Circuit_3.json](Circuit_3.json) |
+| **Mutants Dataset** | [C1_mutants.json](C1_mutants.json) | [C2_mutants.json](C2_mutants.json) | [C3_mutants.json](C3_mutants.json) |
+| **Killing Matrix CSV** | [C1_killing_matrix.csv](C1_killing_matrix.csv) | [C2_killing_matrix.csv](C2_killing_matrix.csv) | [C3_killing_matrix.csv](C3_killing_matrix.csv) |
 
 ---
 
@@ -138,10 +138,10 @@ The expected probabilities for non-zero output measurement states are detailed b
 - **Circuit Visualization Image**:  
   ![Circuit 1](Circuit_1.png)
 - **Files**:
-  - Original JSON: [Circuit_1.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_1.json)
-  - SVG Diagram: [Circuit_1.svg](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_1.svg)
-  - Generated Mutants JSON: [C1_mutants.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C1_mutants.json)
-  - Killing Matrix CSV: [C1_killing_matrix.csv](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C1_killing_matrix.csv)
+  - Original JSON: [Circuit_1.json](Circuit_1.json)
+  - SVG Diagram: [Circuit_1.svg](Circuit_1.svg)
+  - Generated Mutants JSON: [C1_mutants.json](C1_mutants.json)
+  - Killing Matrix CSV: [C1_killing_matrix.csv](C1_killing_matrix.csv)
 
 ---
 
@@ -180,10 +180,10 @@ The expected probabilities for non-zero output measurement states are detailed b
 - **Circuit Visualization Image**:  
   ![Circuit 2](Circuit_2.png)
 - **Files**:
-  - Original JSON: [Circuit_2.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_2.json)
-  - SVG Diagram: [Circuit_2.svg](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_2.svg)
-  - Generated Mutants JSON: [C2_mutants.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C2_mutants.json)
-  - Killing Matrix CSV: [C2_killing_matrix.csv](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C2_killing_matrix.csv)
+  - Original JSON: [Circuit_2.json](Circuit_2.json)
+  - SVG Diagram: [Circuit_2.svg](Circuit_2.svg)
+  - Generated Mutants JSON: [C2_mutants.json](C2_mutants.json)
+  - Killing Matrix CSV: [C2_killing_matrix.csv](C2_killing_matrix.csv)
 
 ---
 
@@ -228,7 +228,7 @@ The exact deterministic mapping from input state to expected output state is spe
 - **Circuit Visualization Image**:  
   ![Circuit 3](Circuit_3.png)
 - **Files**:
-  - Original JSON: [Circuit_3.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_3.json)
-  - SVG Diagram: [Circuit_3.svg](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/Circuit_3.svg)
-  - Generated Mutants JSON: [C3_mutants.json](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C3_mutants.json)
-  - Killing Matrix CSV: [C3_killing_matrix.csv](file:///Users/samuel/Documents/Proyectos/QuMu/case_studies/C3_killing_matrix.csv)
+  - Original JSON: [Circuit_3.json](Circuit_3.json)
+  - SVG Diagram: [Circuit_3.svg](Circuit_3.svg)
+  - Generated Mutants JSON: [C3_mutants.json](C3_mutants.json)
+  - Killing Matrix CSV: [C3_killing_matrix.csv](C3_killing_matrix.csv)
