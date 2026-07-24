@@ -1,0 +1,1144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2282" width="1600" height="2282">
+    <defs>
+        <!-- Fonts import -->
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap');
+
+            text {
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            .title { font-weight: 800; font-size: 26px; fill: #0f172a; letter-spacing: -0.5px; }
+            .subtitle { font-weight: 500; font-size: 13px; fill: #475569; }
+            .col-header { font-weight: 700; font-size: 12px; fill: #047857; letter-spacing: 1px; }
+
+            .op-id { font-weight: 700; font-size: 14px; fill: #047857; font-family: 'JetBrains Mono', monospace; }
+            .op-name { font-weight: 700; font-size: 12px; fill: #0f172a; }
+            
+            .text-cell { font-weight: 400; font-size: 12px; fill: #334155; line-height: 1.4; }
+            .code-text { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; fill: #0284c7; }
+            
+            .badge-text { font-weight: 600; font-size: 11px; }
+
+            .glass-row-even {
+                fill: rgba(255, 255, 255, 0.92);
+                stroke: rgba(16, 185, 129, 0.25);
+            }
+            .glass-row-odd {
+                fill: rgba(241, 245, 249, 0.85);
+                stroke: rgba(16, 185, 129, 0.20);
+            }
+
+            .code-pill {
+                fill: rgba(255, 255, 255, 0.95);
+                stroke: rgba(56, 189, 248, 0.4);
+                rx: 6px;
+            }
+        </style>
+
+        <!-- Light Theme Glassmorphism Gradients -->
+        <linearGradient id="header-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.90"/>
+        </linearGradient>
+
+        <linearGradient id="emerald-line" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.1"/>
+            <stop offset="50%" stop-color="#10b981" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.1"/>
+        </linearGradient>
+
+        <linearGradient id="badge-id-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.9"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Header Light Glass Card -->
+    <g transform="translate(36, 36)">
+        <rect x="0" y="0" width="1528" height="100" rx="18" fill="url(#header-grad-light)" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1.5"/>
+        
+        <!-- Header Text -->
+        <text x="28" y="40" class="title">Quantum Mutation Operators Table</text>
+        <text x="28" y="66" class="subtitle">Catalog of Preconditions, Transformations, and Quantum Examples • Qumuclient Architecture Spec</text>
+        
+        <!-- Top accent badge -->
+        <rect x="1298" y="28" width="200" height="34" rx="17" fill="rgba(16, 185, 129, 0.18)" stroke="#10b981" stroke-width="1"/>
+        <circle cx="1316" cy="45" r="4" fill="#059669"/>
+        <text x="1330" y="49" font-size="12" font-weight="700" fill="#047857" font-family="'JetBrains Mono', monospace">TOTAL: 32 OPERATORS</text>
+
+        <!-- Bottom header separator -->
+        <line x1="0" y1="99" x2="1528" y2="99" stroke="url(#emerald-line)" stroke-width="2"/>
+    </g>
+
+    <!-- Column Headers Bar -->
+    <g transform="translate(36, 162)">
+        <rect x="0" y="0" width="1528" height="48" rx="10" fill="rgba(255, 255, 255, 0.95)" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1.2"/>
+        <text x="12" y="29" class="col-header">OPERATOR ID</text>
+        <text x="346" y="29" class="col-header">FAMILY</text>
+        <text x="546" y="29" class="col-header">PRECONDITIONS</text>
+        <text x="886" y="29" class="col-header">TRANSFORMATION</text>
+        <text x="1296" y="29" class="col-header">QUANTUM EXAMPLE</text>
+    </g>
+
+    <!-- Rows Container -->
+    <g transform="translate(36, 218)">
+        <!-- Row 1: ChangeInitialValue -->
+        <g class="glass-row" transform="translate(0, 0)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#1</text>
+                <text x="56" y="19" class="op-name">ChangeInitialValue</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(6, 182, 212, 0.12)" stroke="#0891b2" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#0e7490">Initialization errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Qubit initialized in base state (|0⟩ or other)</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Modifies the initial state value of the qubit</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">q[0] = |0⟩  →  q[0] = |1⟩</text>
+            </g>
+        </g>
+        <!-- Row 2: FirstGateDuplication -->
+        <g class="glass-row" transform="translate(0, 64)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#2</text>
+                <text x="56" y="19" class="op-name">FirstGateDuplication</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(6, 182, 212, 0.12)" stroke="#0891b2" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#0e7490">Initialization errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Quantum circuit with at least 1 gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Duplicates the first sequential gate of the circuit</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">[G1, G2]  →  [G1, G1, G2]</text>
+            </g>
+        </g>
+        <!-- Row 3: H_X -->
+        <g class="glass-row" transform="translate(0, 128)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#3</text>
+                <text x="56" y="19" class="op-name">H_X</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Hadamard (H) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the H gate with a Pauli-X (X) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">H(q0)  →  X(q0)</text>
+            </g>
+        </g>
+        <!-- Row 4: H_Y -->
+        <g class="glass-row" transform="translate(0, 192)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#4</text>
+                <text x="56" y="19" class="op-name">H_Y</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Hadamard (H) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the H gate with a Pauli-Y (Y) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">H(q0)  →  Y(q0)</text>
+            </g>
+        </g>
+        <!-- Row 5: H_Z -->
+        <g class="glass-row" transform="translate(0, 256)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#5</text>
+                <text x="56" y="19" class="op-name">H_Z</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Hadamard (H) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the H gate with a Pauli-Z (Z) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">H(q0)  →  Z(q0)</text>
+            </g>
+        </g>
+        <!-- Row 6: X_H -->
+        <g class="glass-row" transform="translate(0, 320)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#6</text>
+                <text x="56" y="19" class="op-name">X_H</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-X (X) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the X gate with a Hadamard (H) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">X(q0)  →  H(q0)</text>
+            </g>
+        </g>
+        <!-- Row 7: X_Y -->
+        <g class="glass-row" transform="translate(0, 384)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#7</text>
+                <text x="56" y="19" class="op-name">X_Y</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-X (X) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the X gate with a Pauli-Y (Y) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">X(q0)  →  Y(q0)</text>
+            </g>
+        </g>
+        <!-- Row 8: X_Z -->
+        <g class="glass-row" transform="translate(0, 448)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#8</text>
+                <text x="56" y="19" class="op-name">X_Z</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-X (X) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the X gate with a Pauli-Z (Z) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">X(q0)  →  Z(q0)</text>
+            </g>
+        </g>
+        <!-- Row 9: Y_X -->
+        <g class="glass-row" transform="translate(0, 512)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#9</text>
+                <text x="56" y="19" class="op-name">Y_X</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-Y (Y) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the Y gate with a Pauli-X (X) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Y(q0)  →  X(q0)</text>
+            </g>
+        </g>
+        <!-- Row 10: Y_H -->
+        <g class="glass-row" transform="translate(0, 576)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#10</text>
+                <text x="56" y="19" class="op-name">Y_H</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-Y (Y) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the Y gate with a Hadamard (H) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Y(q0)  →  H(q0)</text>
+            </g>
+        </g>
+        <!-- Row 11: Y_Z -->
+        <g class="glass-row" transform="translate(0, 640)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#11</text>
+                <text x="56" y="19" class="op-name">Y_Z</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-Y (Y) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the Y gate with a Pauli-Z (Z) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Y(q0)  →  Z(q0)</text>
+            </g>
+        </g>
+        <!-- Row 12: Z_H -->
+        <g class="glass-row" transform="translate(0, 704)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#12</text>
+                <text x="56" y="19" class="op-name">Z_H</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-Z (Z) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the Z gate with a Hadamard (H) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Z(q0)  →  H(q0)</text>
+            </g>
+        </g>
+        <!-- Row 13: Z_X -->
+        <g class="glass-row" transform="translate(0, 768)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#13</text>
+                <text x="56" y="19" class="op-name">Z_X</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-Z (Z) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the Z gate with a Pauli-X (X) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Z(q0)  →  X(q0)</text>
+            </g>
+        </g>
+        <!-- Row 14: Z_Y -->
+        <g class="glass-row" transform="translate(0, 832)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#14</text>
+                <text x="56" y="19" class="op-name">Z_Y</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="#a855f7" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#7e22ce">Swap Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Pauli-Z (Z) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces the Z gate with a Pauli-Y (Y) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Z(q0)  →  Y(q0)</text>
+            </g>
+        </g>
+        <!-- Row 15: FurtherGateDuplication -->
+        <g class="glass-row" transform="translate(0, 896)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#15</text>
+                <text x="56" y="19" class="op-name">FurtherGateDuplication</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(20, 184, 166, 0.12)" stroke="#14b8a6" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#0f766e">Other operators</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit with N ≥ 1 gates in intermediate positions</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Duplicates a gate at an intermediate position</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">[G1, G2, G3]  →  [G1, G2, G2, G3]</text>
+            </g>
+        </g>
+        <!-- Row 16: NonControlGateRemoval -->
+        <g class="glass-row" transform="translate(0, 960)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#16</text>
+                <text x="56" y="19" class="op-name">NonControlGateRemoval</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(20, 184, 166, 0.12)" stroke="#14b8a6" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#0f766e">Other operators</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one single-qubit gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Removes a single-qubit gate from the circuit</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">X(q0)  →  ∅</text>
+            </g>
+        </g>
+        <!-- Row 17: MoveGateDownAdj -->
+        <g class="glass-row" transform="translate(0, 1024)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#17</text>
+                <text x="56" y="19" class="op-name">MoveGateDownAdj</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Gate at position pos i &lt; N-1</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Shifts the gate to the adjacent next position (i+1)</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">G @ i  →  G @ (i+1)</text>
+            </g>
+        </g>
+        <!-- Row 18: MoveGateDownAll -->
+        <g class="glass-row" transform="translate(0, 1088)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#18</text>
+                <text x="56" y="19" class="op-name">MoveGateDownAll</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Gate at position pos i &lt; N-1</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Moves the gate to all possible subsequent positions</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">G @ i  →  G @ k (∀ k &gt; i)</text>
+            </g>
+        </g>
+        <!-- Row 19: MoveGateUpAdj -->
+        <g class="glass-row" transform="translate(0, 1152)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#19</text>
+                <text x="56" y="19" class="op-name">MoveGateUpAdj</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Gate at position pos i &gt; 0</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Shifts the gate to the adjacent previous position (i-1)</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">G @ i  →  G @ (i-1)</text>
+            </g>
+        </g>
+        <!-- Row 20: MoveGateUpAll -->
+        <g class="glass-row" transform="translate(0, 1216)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#20</text>
+                <text x="56" y="19" class="op-name">MoveGateUpAll</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Gate at position pos i &gt; 0</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Moves the gate to all possible preceding positions</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">G @ i  →  G @ k (∀ k &lt; i)</text>
+            </g>
+        </g>
+        <!-- Row 21: ChangeControlledQubitDown -->
+        <g class="glass-row" transform="translate(0, 1280)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#21</text>
+                <text x="56" y="19" class="op-name">ChangeControlledQubitDown</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Multiqubit gate with target qt &lt; Q-1</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Shifts the target qubit to the lower qubit (qt+1)</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">CX(q0, q1)  →  CX(q0, q2)</text>
+            </g>
+        </g>
+        <!-- Row 22: ChangeControlledQubitUp -->
+        <g class="glass-row" transform="translate(0, 1344)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#22</text>
+                <text x="56" y="19" class="op-name">ChangeControlledQubitUp</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Multiqubit gate with target qt &gt; 0</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Shifts the target qubit to the upper qubit (qt-1)</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">CX(q0, q2)  →  CX(q0, q1)</text>
+            </g>
+        </g>
+        <!-- Row 23: ChangeControlQubitDown -->
+        <g class="glass-row" transform="translate(0, 1408)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#23</text>
+                <text x="56" y="19" class="op-name">ChangeControlQubitDown</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Multiqubit gate with control qc &lt; Q-1</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Shifts the control qubit to the lower qubit (qc+1)</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">CX(q0, q2)  →  CX(q1, q2)</text>
+            </g>
+        </g>
+        <!-- Row 24: ChangeControlQubitUp -->
+        <g class="glass-row" transform="translate(0, 1472)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#24</text>
+                <text x="56" y="19" class="op-name">ChangeControlQubitUp</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#b45309">Position errors</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Multiqubit gate with control qc &gt; 0</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Shifts the control qubit to the upper qubit (qc-1)</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">CX(q1, q2)  →  CX(q0, q2)</text>
+            </g>
+        </g>
+        <!-- Row 25: ControlGateRemoval -->
+        <g class="glass-row" transform="translate(0, 1536)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#25</text>
+                <text x="56" y="19" class="op-name">ControlGateRemoval</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#047857">Control Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one control gate (CX, CZ)</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Removes the control gate completely from the circuit</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">CX(q0, q1)  →  ∅</text>
+            </g>
+        </g>
+        <!-- Row 26: SwapControlAndControlledQubits -->
+        <g class="glass-row" transform="translate(0, 1600)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#26</text>
+                <text x="56" y="19" class="op-name">SwapControlAndControlledQubits</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#047857">Control Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Controlled gate with qubits (qc, qt)</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Swaps the control and target qubit roles</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">CX(q0, q1)  →  CX(q1, q0)</text>
+            </g>
+        </g>
+        <!-- Row 27: Z_Z^½ -->
+        <g class="glass-row" transform="translate(0, 1664)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#27</text>
+                <text x="56" y="19" class="op-name">Z_Z^½</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(236, 72, 153, 0.12)" stroke="#ec4899" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#be185d">Phase Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Z gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces Z gate with S (Z^½) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Z(q0)  →  S(q0)</text>
+            </g>
+        </g>
+        <!-- Row 28: Z_Z^¼ -->
+        <g class="glass-row" transform="translate(0, 1728)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#28</text>
+                <text x="56" y="19" class="op-name">Z_Z^¼</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(236, 72, 153, 0.12)" stroke="#ec4899" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#be185d">Phase Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one Z gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces Z gate with T (Z^¼) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">Z(q0)  →  T(q0)</text>
+            </g>
+        </g>
+        <!-- Row 29: Z^½_Z -->
+        <g class="glass-row" transform="translate(0, 1792)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#29</text>
+                <text x="56" y="19" class="op-name">Z^½_Z</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(236, 72, 153, 0.12)" stroke="#ec4899" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#be185d">Phase Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one S (Z^½) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces S (Z^½) gate with Z gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">S(q0)  →  Z(q0)</text>
+            </g>
+        </g>
+        <!-- Row 30: Z^½_Z^¼ -->
+        <g class="glass-row" transform="translate(0, 1856)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#30</text>
+                <text x="56" y="19" class="op-name">Z^½_Z^¼</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(236, 72, 153, 0.12)" stroke="#ec4899" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#be185d">Phase Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one S (Z^½) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces S (Z^½) gate with T (Z^¼) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">S(q0)  →  T(q0)</text>
+            </g>
+        </g>
+        <!-- Row 31: Z^¼_Z -->
+        <g class="glass-row" transform="translate(0, 1920)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-even" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#31</text>
+                <text x="56" y="19" class="op-name">Z^¼_Z</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(236, 72, 153, 0.12)" stroke="#ec4899" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#be185d">Phase Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one T (Z^¼) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces T (Z^¼) gate with Z gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">T(q0)  →  Z(q0)</text>
+            </g>
+        </g>
+        <!-- Row 32: Z^¼_Z^½ -->
+        <g class="glass-row" transform="translate(0, 1984)">
+            <rect x="0" y="0" width="1528" height="56" rx="10" class="glass-row-odd" stroke-width="1"/>
+            
+            <!-- Col 1: OPERATOR ID -->
+            <g transform="translate(10, 14)">
+                <rect x="0" y="2" width="46" height="24" rx="6" fill="url(#badge-id-grad-light)" stroke="#10b981" stroke-width="1"/>
+                <text x="23" y="18" text-anchor="middle" class="op-id">#32</text>
+                <text x="56" y="19" class="op-name">Z^¼_Z^½</text>
+            </g>
+
+            <!-- Col 2: FAMILY Pill -->
+            <g transform="translate(344, 16)">
+                <rect x="0" y="0" width="160" height="24" rx="12" fill="rgba(236, 72, 153, 0.12)" stroke="#ec4899" stroke-width="1"/>
+                <text x="80" y="16" text-anchor="middle" class="badge-text" fill="#be185d">Phase Gates</text>
+            </g>
+
+            <!-- Col 3: PRECONDITIONS -->
+            <g transform="translate(544, 14)">
+                <text x="0" y="18" class="text-cell">Circuit contains at least one T (Z^¼) gate</text>
+            </g>
+
+            <!-- Col 4: TRANSFORMATION -->
+            <g transform="translate(884, 14)">
+                <text x="0" y="18" class="text-cell">Replaces T (Z^¼) gate with S (Z^½) gate</text>
+            </g>
+
+            <!-- Col 5: QUANTUM EXAMPLE Pill -->
+            <g transform="translate(1294, 13)">
+                <rect x="0" y="0" width="220" height="28" rx="6" class="code-pill"/>
+                <text x="10" y="18" class="code-text">T(q0)  →  S(q0)</text>
+            </g>
+        </g>
+    </g>
+</svg>
