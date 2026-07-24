@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4520" height="480" viewBox="0 0 4520 480">
+  <defs>
+    <filter id="gateShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08" />
+    </filter>
+    <style>
+      .bg-rect { fill: #ffffff; }
+      .wire-line { stroke: #9ca3af; stroke-width: 1.5px; opacity: 0.6; }
+      .wire-label { fill: #111827; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .wire-init-state { fill: #6b7280; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 600; }
+      .wire-init-state.non-zero { fill: #059669; font-weight: 700; }
+      .column-line { stroke: #059669; stroke-width: 2px; stroke-opacity: 0.85; }
+      .gate-control { fill: #059669; stroke: #ffffff; stroke-width: 1.5px; }
+      .gate-anti-control { fill: #ffffff; stroke: #059669; stroke-width: 2.5px; }
+      .gate-target-circle { fill: #ffffff; stroke: #059669; stroke-width: 2px; }
+      .gate-target-line { stroke: #059669; stroke-width: 2px; }
+      .gate-swap-line { stroke: #059669; stroke-width: 2.5px; stroke-linecap: round; }
+      .gate-box { fill: #ffffff; stroke: #059669; stroke-width: 1.5px; filter: url(#gateShadow); }
+      .gate-text { fill: #111827; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 700; }
+      .oracle-box-rect { fill: rgba(16, 185, 129, 0.04); stroke: #059669; stroke-width: 1.5px; stroke-dasharray: 4 4; }
+      .oracle-box-tag-rect { fill: #ffffff; stroke: #059669; stroke-width: 1.2px; }
+      .oracle-box-title { fill: #047857; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; }
+      .gate-measure-arc { stroke: #111827; stroke-linecap: round; stroke-width: 1.5px; fill: none; }
+      .gate-measure-needle { stroke: #059669; stroke-linecap: round; stroke-width: 1.5px; }
+    </style>
+  </defs>
+  <rect class="bg-rect" width="100%" height="100%" />
+  <g class="oracle-boxes">
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="549" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="557" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="563" y="235" class="oracle-box-title">3LLL</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="969" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="977" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="983" y="235" class="oracle-box-title">3LLR</text>
+    </g>
+    <g class="oracle-box-group" data-depth="2">
+      <rect x="409" y="164" width="902" height="196" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="417" y="166" width="33.5" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="423" y="175" class="oracle-box-title">2LL</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="1529" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="1537" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="1543" y="235" class="oracle-box-title">3LRL</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="1949" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="1957" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="1963" y="235" class="oracle-box-title">3LRR</text>
+    </g>
+    <g class="oracle-box-group" data-depth="2">
+      <rect x="1389" y="164" width="902" height="196" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="1397" y="166" width="33.5" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="1403" y="175" class="oracle-box-title">2LR</text>
+    </g>
+    <g class="oracle-box-group" data-depth="1">
+      <rect x="269" y="104" width="2022" height="256" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="277" y="106" width="27" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="283" y="115" class="oracle-box-title">1L</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="2649" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="2657" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="2663" y="235" class="oracle-box-title">3RLL</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="3069" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="3077" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="3083" y="235" class="oracle-box-title">3RLR</text>
+    </g>
+    <g class="oracle-box-group" data-depth="2">
+      <rect x="2509" y="164" width="902" height="196" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="2517" y="166" width="33.5" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="2523" y="175" class="oracle-box-title">2RL</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="3629" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="3637" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="3643" y="235" class="oracle-box-title">3RRL</text>
+    </g>
+    <g class="oracle-box-group" data-depth="3">
+      <rect x="4049" y="224" width="342" height="136" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="4057" y="226" width="40" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="4063" y="235" class="oracle-box-title">3RRR</text>
+    </g>
+    <g class="oracle-box-group" data-depth="2">
+      <rect x="3489" y="164" width="902" height="196" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="3497" y="166" width="33.5" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="3503" y="175" class="oracle-box-title">2RR</text>
+    </g>
+    <g class="oracle-box-group" data-depth="1">
+      <rect x="2369" y="104" width="2022" height="256" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="2377" y="106" width="27" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="2383" y="115" class="oracle-box-title">1R</text>
+    </g>
+    <g class="oracle-box-group" data-depth="0">
+      <rect x="129" y="44" width="4262" height="316" rx="8" ry="8" class="oracle-box-rect" />
+      <rect x="137" y="46" width="24" height="12" rx="4" ry="4" class="oracle-box-tag-rect" />
+      <text x="143" y="55" class="oracle-box-title">0</text>
+    </g>
+  </g>
+  <g class="qubit-wires">
+    <g class="wire-group">
+      <line x1="60" y1="90" x2="4460" y2="90" class="wire-line" />
+      <text x="30" y="94" class="wire-label" text-anchor="end">q[0]</text>
+      <text x="45" y="94" class="wire-init-state " text-anchor="middle">|0⟩</text>
+    </g>
+    <g class="wire-group">
+      <line x1="60" y1="150" x2="4460" y2="150" class="wire-line" />
+      <text x="30" y="154" class="wire-label" text-anchor="end">q[1]</text>
+      <text x="45" y="154" class="wire-init-state " text-anchor="middle">|0⟩</text>
+    </g>
+    <g class="wire-group">
+      <line x1="60" y1="210" x2="4460" y2="210" class="wire-line" />
+      <text x="30" y="214" class="wire-label" text-anchor="end">q[2]</text>
+      <text x="45" y="214" class="wire-init-state " text-anchor="middle">|0⟩</text>
+    </g>
+    <g class="wire-group">
+      <line x1="60" y1="270" x2="4460" y2="270" class="wire-line" />
+      <text x="30" y="274" class="wire-label" text-anchor="end">q[3]</text>
+      <text x="45" y="274" class="wire-init-state " text-anchor="middle">|0⟩</text>
+    </g>
+    <g class="wire-group">
+      <line x1="60" y1="330" x2="4460" y2="330" class="wire-line" />
+      <text x="30" y="334" class="wire-label" text-anchor="end">q[4]</text>
+      <text x="45" y="334" class="wire-init-state " text-anchor="middle">|0⟩</text>
+    </g>
+  </g>
+  <g class="column-lines">
+    <line x1="90" y1="90" x2="90" y2="330" class="column-line" />
+    <line x1="720" y1="270" x2="720" y2="330" class="column-line" />
+    <line x1="860" y1="270" x2="860" y2="330" class="column-line" />
+    <line x1="1140" y1="270" x2="1140" y2="330" class="column-line" />
+    <line x1="1280" y1="270" x2="1280" y2="330" class="column-line" />
+    <line x1="1700" y1="270" x2="1700" y2="330" class="column-line" />
+    <line x1="1840" y1="270" x2="1840" y2="330" class="column-line" />
+    <line x1="2120" y1="270" x2="2120" y2="330" class="column-line" />
+    <line x1="2260" y1="270" x2="2260" y2="330" class="column-line" />
+    <line x1="2820" y1="270" x2="2820" y2="330" class="column-line" />
+    <line x1="2960" y1="270" x2="2960" y2="330" class="column-line" />
+    <line x1="3240" y1="270" x2="3240" y2="330" class="column-line" />
+    <line x1="3380" y1="270" x2="3380" y2="330" class="column-line" />
+    <line x1="3800" y1="270" x2="3800" y2="330" class="column-line" />
+    <line x1="3940" y1="270" x2="3940" y2="330" class="column-line" />
+    <line x1="4220" y1="270" x2="4220" y2="330" class="column-line" />
+    <line x1="4360" y1="270" x2="4360" y2="330" class="column-line" />
+  </g>
+  <g class="circuit-gates">
+    <g class="gate-group">
+      <rect x="71" y="71" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="90" y="94" class="gate-text" text-anchor="middle">H</text>
+    </g>
+    <g class="gate-group">
+      <rect x="71" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="90" y="154" class="gate-text" text-anchor="middle">H</text>
+    </g>
+    <g class="gate-group">
+      <rect x="71" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="90" y="214" class="gate-text" text-anchor="middle">H</text>
+    </g>
+    <g class="gate-group">
+      <rect x="71" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="90" y="274" class="gate-text" text-anchor="middle">H</text>
+    </g>
+    <g class="gate-group">
+      <rect x="71" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="90" y="334" class="gate-text" text-anchor="middle">H</text>
+    </g>
+    <g class="gate-group">
+      <rect x="141" y="71" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="160" y="94" class="gate-text" text-anchor="middle">0_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="211" y="71" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="230" y="94" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="300" cy="90" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="281" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="300" y="154" class="gate-text" text-anchor="middle">1L_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="351" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="370" y="154" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="440" cy="150" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="421" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="440" y="214" class="gate-text" text-anchor="middle">2LL_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="491" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="510" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="580" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="561" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="580" y="274" class="gate-text" text-anchor="middle">3LLL_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="631" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="650" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="720" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="701" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="720" y="334" class="gate-text" text-anchor="middle">4LLLL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="771" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="790" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="860" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="841" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="860" y="334" class="gate-text" text-anchor="middle">4LLLR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="911" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="930" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1000" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="981" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1000" y="274" class="gate-text" text-anchor="middle">3LLR_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1051" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1070" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1140" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1121" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1140" y="334" class="gate-text" text-anchor="middle">4LLRL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1191" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1210" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1280" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1261" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1280" y="334" class="gate-text" text-anchor="middle">4LLRR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1331" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1350" y="154" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1420" cy="150" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1401" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1420" y="214" class="gate-text" text-anchor="middle">2LR_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1471" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1490" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1560" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1541" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1560" y="274" class="gate-text" text-anchor="middle">3LRL_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1611" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1630" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1700" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1681" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1700" y="334" class="gate-text" text-anchor="middle">4LRLL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1751" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1770" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1840" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1821" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1840" y="334" class="gate-text" text-anchor="middle">4LRLR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="1891" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1910" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="1980" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="1961" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="1980" y="274" class="gate-text" text-anchor="middle">3LRR_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2031" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2050" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2120" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2101" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2120" y="334" class="gate-text" text-anchor="middle">4LRRL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2171" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2190" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2260" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2241" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2260" y="334" class="gate-text" text-anchor="middle">4LRRR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2311" y="71" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2330" y="94" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2400" cy="90" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2381" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2400" y="154" class="gate-text" text-anchor="middle">1R_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2451" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2470" y="154" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2540" cy="150" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2521" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2540" y="214" class="gate-text" text-anchor="middle">2RL_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2591" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2610" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2680" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2661" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2680" y="274" class="gate-text" text-anchor="middle">3RLL_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2731" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2750" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2820" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2801" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2820" y="334" class="gate-text" text-anchor="middle">4RLLL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="2871" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2890" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="2960" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="2941" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="2960" y="334" class="gate-text" text-anchor="middle">4RLLR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3011" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3030" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3100" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3081" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3100" y="274" class="gate-text" text-anchor="middle">3RLR_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3151" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3170" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3240" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3221" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3240" y="334" class="gate-text" text-anchor="middle">4RLRL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3291" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3310" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3380" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3361" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3380" y="334" class="gate-text" text-anchor="middle">4RLRR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3431" y="131" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3450" y="154" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3520" cy="150" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3501" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3520" y="214" class="gate-text" text-anchor="middle">2RR_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3571" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3590" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3660" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3641" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3660" y="274" class="gate-text" text-anchor="middle">3RRL_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3711" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3730" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3800" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3781" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3800" y="334" class="gate-text" text-anchor="middle">4RRLL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3851" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3870" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="3940" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="3921" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="3940" y="334" class="gate-text" text-anchor="middle">4RRLR</text>
+    </g>
+    <g class="gate-group">
+      <rect x="3991" y="191" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="4010" y="214" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="4080" cy="210" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="4061" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="4080" y="274" class="gate-text" text-anchor="middle">3RRR_0</text>
+    </g>
+    <g class="gate-group">
+      <rect x="4131" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="4150" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="4220" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="4201" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="4220" y="334" class="gate-text" text-anchor="middle">4RRRL</text>
+    </g>
+    <g class="gate-group">
+      <rect x="4271" y="251" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="4290" y="274" class="gate-text" text-anchor="middle">X</text>
+    </g>
+    <circle cx="4360" cy="270" r="6" class="gate-control" />
+    <g class="gate-group">
+      <rect x="4341" y="311" width="38" height="38" rx="6" ry="6" class="gate-box" />
+      <text x="4360" y="334" class="gate-text" text-anchor="middle">4RRRR</text>
+    </g>
+  </g>
+</svg>
